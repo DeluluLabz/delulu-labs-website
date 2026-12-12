@@ -106,6 +106,7 @@ html[lang="fa"] .modes span:last-child{line-height:1.8}
 .rword .fa{font-family:"Lalezar","Vazirmatn",sans-serif;font-size:clamp(70px,10vw,112px);line-height:1.15;color:var(--paper)}
 .rword.en-name{direction:ltr}
 .rword .big{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(56px,9vw,96px);line-height:1.05;color:var(--paper);letter-spacing:-1px}
+.rword .big-logo{height:clamp(64px,10vw,108px);width:auto;display:block;margin:0 0 6px -10px}
 .rword .lat{font-family:"Vazirmatn",system-ui,sans-serif;font-weight:800;font-size:18px;letter-spacing:10px;color:var(--gold);direction:ltr}
 .ravi .sub{color:var(--r-muted)}
 .ravi h3{font-size:20px;font-weight:800;color:var(--paper);margin:40px 0 4px}
