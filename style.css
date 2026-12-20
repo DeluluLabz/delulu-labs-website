@@ -166,3 +166,5 @@ html[lang="fa"] .legal p,html[lang="fa"] .legal li{line-height:2}
 .legal th,.legal td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.6}
 .legal th{color:var(--ink);font-weight:600}
 .legal .tbl{overflow-x:auto}
+.store{color:var(--muted);font-size:15px;margin-top:12px}
+.store b{color:var(--ink);font-weight:600}
