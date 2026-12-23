@@ -27,33 +27,68 @@
 <h1 id="t">بیا کرینج بازی کنیم!</h1>
 <p class="lead">بازی دورهمی با سوالای کرینج، چند می‌گیری؟، جرئت یا حقیقت، بطری بازی و پانتومیم.</p>
 <div class="invite" id="invite" hidden>
-<p class="lead"><b>دوستت دعوتت کرده.</b> موقع ساختن حساب این کد رو بزن تا هر دوتون ۲۴ ساعت بدون تبلیغ بازی کنین:</p>
+<p class="lead"><b>دوستت دعوتت کرده! 🎁</b> با کد دعوتش حساب بساز تا هر دوتون ۲۴ ساعت بدون تبلیغ بازی کنین:</p>
 <p class="invite-code"><span id="code" class="en" dir="ltr"></span><button type="button" id="copy" class="btn ghost">کپی کد</button></p>
 </div>
-<div class="cta">
-<a class="btn primary" href="https://cafebazaar.ir/app/com.delululabz.cringe.fa">دانلود از کافه‌بازار</a>
-<a class="btn primary" href="https://myket.ir/app/com.delululabz.cringe.fa">دانلود از مایکت</a>
-</div>
+<ol class="steps" id="steps" hidden>
+<li><b>کرینج رو نصب کن.</b>
+<span class="cta"><a class="btn primary" href="https://cafebazaar.ir/app/com.delululabz.cringe.fa">دانلود از کافه‌بازار</a>
+<a class="btn primary" href="https://myket.ir/app/com.delululabz.cringe.fa">دانلود از مایکت</a></span></li>
+<li><b>بعد از نصب برگرد همین‌جا و برنامه رو باز کن.</b> <span id="auto">کد دعوت خودش وارد می‌شه.</span>
+<span class="cta"><a class="btn ghost" id="open" href="#">باز کردن برنامه</a></span></li>
+</ol>
+<p class="lead" id="other">نسخه‌ی فارسی کرینج فعلاً برای گوشی‌های اندرویده. این صفحه رو با گوشی اندرویدی باز کن.</p>
 </section>
 <style>
 .invite{margin-top:28px}
 .invite-code{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
 #code{font-size:34px;font-weight:800;letter-spacing:4px;color:var(--lime);user-select:all}
 #copy{background:none;font-family:inherit;cursor:pointer}
+.steps{list-style:persian;margin-top:32px;padding-inline-start:24px;color:var(--muted);font-size:18px;line-height:1.9}
+.steps li+li{margin-top:28px}
+.steps b{color:var(--ink);font-weight:600}
+.steps .cta{margin-top:12px}
+#other{margin-top:28px}
 </style>
 <script>
 (function () {
-  var code = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
-  if (!/^[A-Z0-9]{4,16}$/.test(code)) return;
-  document.getElementById('code').textContent = code;
-  document.getElementById('invite').hidden = false;
-  var button = document.getElementById('copy');
-  button.addEventListener('click', function () {
-    navigator.clipboard.writeText(code).then(
-      function () { button.textContent = 'کپی شد ✓'; },
-      function () { button.textContent = 'کپی نشد'; }
-    );
-  });
+  var $ = function (id) { return document.getElementById(id); };
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('ref') || '').toUpperCase();
+  if (!/^[A-Z0-9]{8}$/.test(code)) code = '';
+
+  if (code) {
+    $('code').textContent = code;
+    $('invite').hidden = false;
+    $('copy').addEventListener('click', function () {
+      navigator.clipboard.writeText(code).then(
+        function () { $('copy').textContent = 'کپی شد ✓'; },
+        function () { $('copy').textContent = 'کپی نشد'; }
+      );
+    });
+  } else {
+    $('auto').hidden = true;
+  }
+
+  if (!/Android/i.test(navigator.userAgent)) return;
+  $('other').hidden = true;
+  $('steps').hidden = false;
+
+  // Opens the installed app with this same link. Not installed: the browser comes back
+  // here with web=1, which stops the automatic try below.
+  var query = code ? '?ref=' + code : '';
+  var back = location.origin + location.pathname + (query ? query + '&' : '?') + 'web=1';
+  var intent = 'intent://delululabz.com/cringe/fa/' + query +
+    '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;' +
+    'package=com.delululabz.cringe.fa;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  $('open').href = intent;
+
+  // Browsers inside other apps (WebView) show an error for intent links, so only the button there.
+  var inApp = /; wv\)/.test(navigator.userAgent);
+  // After load, so the page is complete if the browser ignores the link.
+  if (code && !params.has('web') && !inApp) {
+    window.addEventListener('load', function () { location.replace(intent); });
+  }
 })();
 </script>
 </main>
