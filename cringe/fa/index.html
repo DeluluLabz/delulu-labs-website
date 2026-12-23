@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوت به کرینج | دلولو لبز</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f0d1a">
+<meta name="description" content="با دوستات کرینج بازی کن.">
+<link rel="canonical" href="https://delululabz.com/cringe/fa/">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<a class="logo" href="/fa/" aria-label="صفحه‌ی اصلی دلولو لبز"><svg viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><rect x="14" y="16" width="92" height="92" rx="32" fill="#ff4fa3" transform="rotate(-8 60 62)"></rect><path d="M36 52 a8 8 0 1 0 16 0 a6 6 0 1 0 -12 0 a4 4 0 1 0 8 0" fill="none" stroke="#0f0d1a" stroke-width="3.5" stroke-linecap="round"></path><path d="M68 52 a8 8 0 1 0 16 0 a6 6 0 1 0 -12 0 a4 4 0 1 0 8 0" fill="none" stroke="#0f0d1a" stroke-width="3.5" stroke-linecap="round"></path><path d="M42 80 Q51 88 60 80 Q69 72 78 82" fill="none" stroke="#0f0d1a" stroke-width="4" stroke-linecap="round"></path><path d="M100 4 C101 12 102 13 110 14 C102 15 101 16 100 24 C99 16 98 15 90 14 C98 13 99 12 100 4Z" fill="#c8ff3d"></path></svg></a>
+<nav><a href="/fa/#cringe">کرینج</a><a href="/fa/#studio">استودیو</a><a class="lang" href="/" lang="en" hreflang="en">English</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="t">
+<span class="pill">کرینج</span>
+<h1 id="t">بیا کرینج بازی کنیم!</h1>
+<p class="lead">بازی دورهمی با سوالای کرینج، چند می‌گیری؟، جرئت یا حقیقت، بطری بازی و پانتومیم.</p>
+<div class="invite" id="invite" hidden>
+<p class="lead"><b>دوستت دعوتت کرده.</b> موقع ساختن حساب این کد رو بزن تا هر دوتون ۲۴ ساعت بدون تبلیغ بازی کنین:</p>
+<p class="invite-code"><span id="code" class="en" dir="ltr"></span><button type="button" id="copy" class="btn ghost">کپی کد</button></p>
+</div>
+<div class="cta">
+<a class="btn primary" href="https://cafebazaar.ir/app/com.delululabz.cringe.fa">دانلود از کافه‌بازار</a>
+<a class="btn primary" href="https://myket.ir/app/com.delululabz.cringe.fa">دانلود از مایکت</a>
+</div>
+</section>
+<style>
+.invite{margin-top:28px}
+.invite-code{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
+#code{font-size:34px;font-weight:800;letter-spacing:4px;color:var(--lime);user-select:all}
+#copy{background:none;font-family:inherit;cursor:pointer}
+</style>
+<script>
+(function () {
+  var code = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
+  if (!/^[A-Z0-9]{4,16}$/.test(code)) return;
+  document.getElementById('code').textContent = code;
+  document.getElementById('invite').hidden = false;
+  var button = document.getElementById('copy');
+  button.addEventListener('click', function () {
+    navigator.clipboard.writeText(code).then(
+      function () { button.textContent = 'کپی شد ✓'; },
+      function () { button.textContent = 'کپی نشد'; }
+    );
+  });
+})();
+</script>
+</main>
+<footer><div class="foot">
+<span>© ۲۰۲۶ <span class="en" dir="ltr">Delulu Labz</span> · مونپلیه، فرانسه</span>
+<span><a href="mailto:hello@delululabz.com" dir="ltr">hello@delululabz.com</a><a href="/fa/cringe/privacy/">حریم خصوصی کرینج</a><a href="/fa/cringe/terms/">قوانین کرینج</a></span>
+</div></footer>
+</body>
+</html>
